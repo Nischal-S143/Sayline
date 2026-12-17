@@ -1,6 +1,6 @@
 {
   "name": "sayline",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dictate a coding request, adapt it to a project, and send it to the active Codex conversation.",
   "author": {
     "name": "Nischal-S143"

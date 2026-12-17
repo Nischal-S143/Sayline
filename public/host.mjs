@@ -88,7 +88,7 @@ export async function connectHost(view = globalThis.window) {
     const initialized = await request("ui/initialize", {
       protocolVersion: "2026-01-26",
       appCapabilities: { availableDisplayModes: ["inline"] },
-      appInfo: { name: "Sayline", version: "0.1.0" },
+      appInfo: { name: "Sayline", version: "0.2.0" },
     });
     const canSend = initialized?.hostCapabilities?.experimental?.["openai/message"] != null;
 

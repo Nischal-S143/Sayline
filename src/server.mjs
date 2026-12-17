@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline";
 import path from "node:path";
 import { createProjectIndex } from "./context.mjs";
-import { createOpenAI } from "./openai.mjs";
+import { configureProvider } from "./provider.mjs";
 
 const uri = "ui://sayline/panel.html";
 const mimeType = "text/html;profile=mcp-app";
@@ -42,7 +42,7 @@ async function panelHtml() {
     .replace("<!--SCRIPT-->", () => '<script type="module">' + js.replace(/<\/script/gi, "<\\/script") + "</script>");
 }
 
-export function createServer({ root, api, indexFactory = createProjectIndex } = {}) {
+export function createServer({ root, api, provider, indexFactory = createProjectIndex } = {}) {
   let index;
   let directory;
   let timer;
@@ -69,7 +69,7 @@ export function createServer({ root, api, indexFactory = createProjectIndex } = 
       case "initialize":
         return {
           protocolVersion: ["2025-03-26", "2025-06-18", "2025-11-25"].includes(params?.protocolVersion) ? params.protocolVersion : "2025-11-25",
-          capabilities: { tools: {}, resources: {} }, serverInfo: { name: "sayline", version: "0.1.0" },
+          capabilities: { tools: {}, resources: {} }, serverInfo: { name: "sayline", version: "0.2.0" },
         };
       case "ping": return {};
       case "tools/list": return { tools };
@@ -85,7 +85,7 @@ export function createServer({ root, api, indexFactory = createProjectIndex } = 
             void project().catch(() => {});
             return result({}, "Sayline is open. Use the panel microphone or type a draft, then press Send to submit it to this Codex thread.");
           }
-          if (params.name === "status") return result({ project: path.basename((await project()).directory) });
+          if (params.name === "status") return result({ project: path.basename((await project()).directory), provider });
           if (params.name === "transcribe") {
             await project();
             return result({ transcript: await api.transcribe(args.audio, args.mimeType) });
@@ -109,10 +109,8 @@ export function createServer({ root, api, indexFactory = createProjectIndex } = 
 }
 
 export function runStdio(input = process.stdin, output = process.stdout, env = process.env) {
-  const server = createServer({
-    root: env.SAYLINE_PROJECT_ROOT,
-    api: createOpenAI({ apiKey: env.OPENAI_API_KEY, speechModel: env.SAYLINE_SPEECH_MODEL, rewriteModel: env.SAYLINE_REWRITE_MODEL }),
-  });
+  const { label, api } = configureProvider(env);
+  const server = createServer({ root: env.SAYLINE_PROJECT_ROOT, api, provider: label });
   const lines = createInterface({ input, crlfDelay: Infinity });
   const send = payload => output.write(JSON.stringify(payload) + "\n");
   lines.on("line", async line => {

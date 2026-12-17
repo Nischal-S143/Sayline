@@ -124,7 +124,8 @@ try {
   const response = await host.callTool("status", {});
   elements.project.textContent = response.structuredContent?.project || "Project connected";
   ready = Boolean(host.canSend);
-  status(ready ? "Send rewrites your request and submits it to this thread." :
+  const provider = response.structuredContent?.provider;
+  status(ready ? (provider ? provider + " rewrites your request before it goes to this thread." : "Send rewrites your request and submits it to this thread.") :
     "This Codex host did not advertise direct Send for the panel.", !ready);
 } catch (error) {
   elements.project.textContent = "Setup required";
