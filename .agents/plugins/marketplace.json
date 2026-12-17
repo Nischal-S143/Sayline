@@ -1,0 +1,20 @@
+{
+  "name": "sayline-local",
+  "interface": {
+    "displayName": "Sayline Local"
+  },
+  "plugins": [
+    {
+      "name": "sayline",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

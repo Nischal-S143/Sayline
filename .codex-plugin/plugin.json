@@ -1,0 +1,28 @@
+{
+  "name": "sayline",
+  "version": "0.1.0",
+  "description": "Dictate a coding request, adapt it to a project, and send it to the active Codex conversation.",
+  "author": {
+    "name": "Nischal-S143"
+  },
+  "repository": "https://github.com/Nischal-S143/Sayline",
+  "mcpServers": "./.mcp.json",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Sayline",
+    "shortDescription": "Speak a coding request",
+    "longDescription": "Record or type a coding request. Sayline uses your selected Git repository to refine the prompt and sends it to the active Codex conversation.",
+    "developerName": "Nischal-S143",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Dictate requests",
+      "Search local repository context",
+      "Send to the active Codex conversation"
+    ],
+    "defaultPrompt": [
+      "Open the Sayline dictation panel."
+    ],
+    "composerIcon": "./assets/sayline.png",
+    "logo": "./assets/sayline.png"
+  }
+}

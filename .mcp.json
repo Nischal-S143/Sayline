@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "sayline": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/src/server.mjs"
+      ],
+      "env_vars": [
+        "OPENAI_API_KEY",
+        "SAYLINE_PROJECT_ROOT",
+        "SAYLINE_SPEECH_MODEL",
+        "SAYLINE_REWRITE_MODEL"
+      ]
+    }
+  }
+}
