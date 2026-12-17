@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayline</title>
+<!--STYLES-->
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Sayline</span></div>
+    <span id="project" class="project">Connecting…</span>
+  </header>
+  <form id="composer">
+    <label for="draft">What should Codex change?</label>
+    <textarea id="draft" maxlength="8000" rows="5" placeholder="Speak naturally, or type a request…"></textarea>
+    <div class="actions">
+      <button id="mic" type="button" aria-pressed="false" disabled>Start mic</button>
+      <button id="discard" type="button" hidden>Discard audio</button>
+      <button id="send" type="submit" disabled>Send to Codex</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">Connecting to Codex Desktop…</p>
+  </form>
+  <details id="receipt" hidden>
+    <summary id="receipt-label">Prepared prompt</summary>
+    <pre id="prompt"></pre>
+    <ul id="matches" aria-label="Matched project files"></ul>
+  </details>
+</main>
+<!--SCRIPT-->
+</body>
+</html>
